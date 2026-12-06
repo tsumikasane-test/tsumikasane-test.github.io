@@ -1996,6 +1996,9 @@ ul.wx-days > li { padding: 0; }
 .h5-add { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .h5-add .h5-in { flex: 1 1 8em; min-width: 0; min-height: 44px; padding: 0 12px; background-color: var(--surface); border: 1px solid var(--line); border-radius: 12px; -webkit-user-select: text; user-select: text; }
 .h5-add .h5-add-go { flex: none; min-height: 44px; }
+/* リンク's 足す a ＋ button, round and 44 across (the user's call, 2026-12-06): the form's, and with no link the one under the words */
+.h5-plus { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; }
+.h3-btns .chip-btn.h5-plus { min-height: 44px; padding: 0; justify-content: center; }
 /* the links: a 箇条書き, a link a line, never side by side though there is room (the user's call, 2026-12-03; as
    30日チャレンジ's items): the tile's dot before each, the name whole (a long one wrapping), each a row to tap */
 .tile ul.h5-links { display: flex; flex-direction: column; margin: 2px 0 0; }
@@ -4023,7 +4026,8 @@ ul.list.td20-time > li { display: grid; grid-template-columns: minmax(0, 7em) mi
 .td13-keep { flex: none; min-height: 40px; }
 /* (.td13-size, 一覧の文字の大きさ's buttons: gone with them, 2026-12-01) */
 /* ToDo その12 ①〜⑩ (2026-11-14): ① 固定's heading with its pin; ④ 数える on a row (3/8 回 and ＋1) and in the forms; ⑧
-   関連 on a row and in a ToDo's sheet; ⑤ ToDoの記録; ⑨ 期限切れ one at a time; ② the rules in 編集; ⑦ the page printed */
+   関連 on a row and in a ToDo's sheet; ⑤ ToDoの記録; ⑨ 期限切れ one at a time; ② the rules in 編集 (⑦ the page printed:
+   taken out at the user's call, 2026-12-06) */
 .td12-pin-head .icon { color: var(--accent); }
 .td-x.td12-cnt { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
 .td12-plus { position: relative; z-index: 1; min-width: 44px; min-height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--accent-fill) 14%, var(--surface)); color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
@@ -4054,21 +4058,7 @@ ul.list.td20-time > li { display: grid; grid-template-columns: minmax(0, 7em) mi
 .td12-late-acts .chip-btn.td12-done { background: var(--accent-fill); color: #ffffff; }
 .td12-late-skip { text-align: center; }
 .td12-late-skip .link-btn { min-height: 44px; }
-#td12Print { display: none; }
-@media print {
-  body:has(#td12Print) > :not(#td12Print) { display: none !important; }
-  body:has(#td12Print) { background: #ffffff !important; }
-  #td12Print { display: block !important; color: #000000; background: #ffffff; font-size: 11pt; line-height: 1.5; }
-  #td12Print h1 { font-size: 16pt; margin: 0 0 2pt; }
-  #td12Print .td12-print-sub { margin: 0 0 10pt; color: #444444; }
-  #td12Print h2 { font-size: 12pt; margin: 12pt 0 4pt; border-bottom: 1px solid #999999; }
-  #td12Print ul { list-style: none; margin: 0; padding: 0; }
-  #td12Print li { display: flex; gap: 8pt; padding: 3pt 0; break-inside: avoid; }
-  #td12Print .td12-box { flex: none; font-size: 13pt; line-height: 1.2; }
-  #td12Print .td12-print-info { color: #444444; font-size: 9.5pt; }
-  #td12Print .td12-print-steps { margin-top: 2pt; }
-  #td12Print .td12-print-steps li { padding: 1pt 0; }
-}
+/* (ToDo その12 ⑦ ToDoを印刷する's page on paper: taken out with it at the user's call, 2026-12-06, tools/REMOVED.md) */
 /* ToDo その3 ①〜⑩ (2026-11-11): ① きょうやる's heading with the sun, and those left from a day before offered again over
    the list; ⑦⑨⑩ on a row: the one it comes after, a repeat's run, ごほうび; ⑥ the last 経過メモ; ⑤ やめた's mark */
 .td-today-head { display: inline-flex; align-items: center; gap: 4px; }
@@ -12143,7 +12133,7 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
       todoFifteen ? td15MoreItems(item) : null, // (その15 ① お知らせを止める, ④ ならす, ⑨ 残りの推移, ⑤ リストをまとめる)
       todoFourteen ? td14MoreItems(item) : null, // (その14 ⑨ 週のふりかえり, ⑧ きょうやったこと, ⑤ リストのメモ, ④ リストを複製)
       todoThirteen ? td13MoreItems(item) : null, // (その13 ⑥ リストなし, ⑦ 同じ名前)
-      todoTwelve ? td12MoreItems(item) : null, // (その12 ⑨ 期限切れを片づける, ⑤ 記録, ⑥ 最近開いた, ⑦ 印刷; ③ taken out 2026-11-24)
+      todoTwelve ? td12MoreItems(item) : null, // (その12 ⑨ 期限切れを片づける, ⑤ 記録, ⑥ 最近開いた; ③ taken out 2026-11-24, ⑦ 印刷 2026-12-06)
       (() => { const n = tdStaleList().length; return n ? item(`手つかずのToDoを見直す（${n} 件）`, () => openTdPanel("stale", false)) : null; })(), // (その2 ⑧)
       // (その2 ⑩ ToDoを文字で送る: taken out at the user's call, 2026-12-06, tools/REMOVED.md)
       item(gone ? `最近削除したToDo（${gone} 件）` : "最近削除したToDo", openTodoTrash),
@@ -24922,7 +24912,7 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
   // ---------- この画面の版 ----------
   // when the app's content last changed, so 本番 and テスト版 say the same of the same app (the user's call: each said the
   // time it was put out); tools/make-test.py sets it, and the content it was set for, whenever the content changes
-  const APP_VERSION = "2026年12月6日 13:07"; // 2b5e9223 (tools/make-test.py: the content it was set for)
+  const APP_VERSION = "2026年12月6日 13:20"; // eac4b6cd (tools/make-test.py: the content it was set for)
   // (with none, when the page was put out; without the header, lastModified is the moment the page loaded)
   (() => {
     if (APP_VERSION) { $("appVersion").textContent = `アプリの版：${APP_VERSION}`; $("appVersion").hidden = false; return; }
@@ -46815,9 +46805,9 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
 
   // ---------- ToDo その12 ①〜⑩ (the user's calls, 2026-11-14): one pinned at the top of the list (①), a new ToDo put in a
   // list or a label by its words (②), today's ToDos read out (③), one done after so many times (④), the best days (⑤),
-  // the ToDos opened lately (⑥), the list printed (⑦), ToDos joined to each other (⑧), 期限切れ gone through one by one
-  // (⑨), and 期限切れ carried to today by itself (⑩; taken out at the user's call, 2026-12-01, tools/REMOVED.md). Function
-  // declarations and var, as the page may draw before this runs ----------
+  // the ToDos opened lately (⑥), the list printed (⑦; taken out at the user's call, 2026-12-06), ToDos joined to each
+  // other (⑧), 期限切れ gone through one by one (⑨), and 期限切れ carried to today by itself (⑩; taken out at the user's
+  // call, 2026-12-01, tools/REMOVED.md). Function declarations and var, as the page may draw before this runs ----------
   var todoTwelve = false;
   var td12LateIds = [], td12LateAt = 0, td12LateDid = 0; // (⑩'s timer: gone with it, 2026-12-01)
   // (td12Set and td12Put, the account's td12: ② the rules, kept since ② went (2026-11-27), and ⑩ the carry on or off:
@@ -46952,27 +46942,10 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
       })) : el("p", { class: "group-foot" }, "まだありません。"));
   }
 
-  // ⑦ 印刷する (その他): the tab's ToDos still to do, by their headings, each with a box to tick on paper, its 期限 and
-  // time, its label and the first line of its memo, and its steps still to do; the browser's print (or PDF) on its own
-  function td12PrintBox() {
-    const name = todoTab ? todoLists.get(todoTab)?.name || "" : "", open = todos.items.filter((t) => !t.done && typeof t.text === "string" && inTodoTab(t)).sort(todoOrder);
-    const groups = new Map();
-    for (const t of open) { const h = todoSection(t); if (!groups.has(h)) groups.set(h, []); groups.get(h).push(t); }
-    return el("div", { id: "td12Print" }, el("h1", {}, name ? `ToDo（${name}）` : "ToDo"), el("p", { class: "td12-print-sub" }, `${fmtDayLong(todayKey)}・まだのToDo ${open.length} 件`),
-      [...groups].flatMap(([h, list]) => [el("h2", {}, `${h}（${list.length} 件）`), el("ul", {}, list.map((t) => {
-        const lab = todoLabelOf(t), memo = oneLine(String(t.memo || "").split("\n")[0] || "");
-        const info = [t.due ? `期限 ${fmtDay(t.due)}${isHm(t.time) ? " " + t.time : ""}` : "", lab ? lab.name : "", td12Goal(t) ? `${td12Cnt(t)}/${td12Goal(t)} 回` : ""].filter(Boolean).join("・");
-        const steps = (Array.isArray(t.steps) ? t.steps : []).filter((s) => s && s.text && !s.done);
-        return el("li", {}, el("span", { class: "td12-box", "aria-hidden": "true" }, "☐"), el("div", {}, el("div", { class: "td12-print-name" }, t.text),
-          info ? el("div", { class: "td12-print-info" }, info) : null, memo ? el("div", { class: "td12-print-info" }, clip(memo, 80)) : null,
-          steps.length ? el("ul", { class: "td12-print-steps" }, steps.map((s) => el("li", {}, el("span", { class: "td12-box" }, "☐"), el("span", {}, s.text)))) : null));
-      }))]));
-  }
-  function td12Print() {
-    $("td12Print")?.remove();
-    const box = td12PrintBox();
-    printBox(box);
-  }
+  // ⑦ 印刷する (その他's 「ToDoを印刷する」, a list's 「「…」を印刷する」: the tab's ToDos still to do by their headings, each
+  // with a box to tick, its 期限 and time, label, memo's first line and steps still to do, on paper or as a PDF): taken out
+  // at the user's call (2026-12-06, tools/REMOVED.md). Nothing was kept for it; printBox (印刷・スイッチ) stays, for the
+  // others that print
 
   // ⑧ 関連するToDo (rel: ids): in a ToDo's sheet, those joined to it, each opened at a press (what was changed in the
   // sheet asked about first) or let go of (はずす); つなぐ picks another, still to do or done lately. Joined both ways at
@@ -47058,13 +47031,12 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
   // (td12's carry) is left with the account, and the ones taken back for the day (this device's td12Kept) in this browser,
   // read by nothing)
 
-  // その他's items, the panels and their titles
+  // その他's items, the panels and their titles (⑦ 「ToDoを印刷する」: taken out at the user's call, 2026-12-06)
   function td12MoreItems(item) {
     const late = td12LateNow().length, recent = td12Recent().length;
     return [late ? item(`期限切れを1件ずつ片づける（${late} 件）`, () => td12LateOpen(false)) : null,
       item("ToDoの記録", () => openTdPanel("rec12", false)),
-      recent ? item(`最近開いたToDo（${recent}）`, () => openTdPanel("recent12", false)) : null,
-      item(todoTab ? `「${clip(todoLists.get(todoTab)?.name || "", 12)}」を印刷する` : "ToDoを印刷する", () => td12Print())];
+      recent ? item(`最近開いたToDo（${recent}）`, () => openTdPanel("recent12", false)) : null];
   }
   const TD12_PANELS = { late12: ["期限切れを片づける", () => renderTd12Late()], rec12: ["ToDoの記録", () => renderTd12Rec()], recent12: ["最近開いたToDo", () => renderTd12Recent()] };
   const td12PanelBase = renderTdPanel;
@@ -47082,7 +47054,7 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
     add("整理する", [["いちばん上に固定", "長押し。一覧のいちばん上の「固定」に出ます"], ["期限切れを片づける", "「その他」。1件ずつ、きょう・あした・期限なしなどに"] /* (「「編集」で、毎朝きょうに持ち越すことも」: gone with ⑩, 2026-12-01) */, ["関連するToDo", "ToDoの画面、または長押し"]]);
     add("取り組む", [["数えるToDo", "ToDoの画面の「数える」。一覧の＋1で進めて、その回数で完了します"]]);
     add("ふりかえる", [["ToDoの記録", "「その他」。自己ベストの日や週、続けて終えた日"], ["最近開いたToDo", "「その他」"]]);
-    add("ほかとつなぐ", [["印刷", "「その他」。一覧を紙やPDFにできます"]]);
+    // (ほかとつなぐ's 印刷 (「「その他」。一覧を紙やPDFにできます」): taken out with ⑦ at the user's call, 2026-12-06)
     return g;
   };
 
@@ -47338,13 +47310,8 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
     add("ほかとつなぐ", [["このToDoを送る", "長押し。1件をLINEなどに"]]);
     return g;
   };
-  // (その12's 印刷 says ひみつ as such; its reading out went, 2026-11-24)
-  const td13PrintBase = td12PrintBox;
-  td12PrintBox = function () {
-    if (!todoThirteen || !todos.items.some(td13Secret)) return td13PrintBase();
-    const keep = todos.items.filter(td13Secret).map((t) => [t, t.text, t.memo, t.steps]);
-    try { for (const [t] of keep) { t.text = TD13_SECRET; t.memo = undefined; t.steps = undefined; } return td13PrintBase(); } finally { for (const [t, s, m, st] of keep) { t.text = s; t.memo = m; t.steps = st; } }
-  };
+  // (その12's 印刷, which said ひみつ as such: taken out with it at the user's call, 2026-12-06; its reading out went,
+  // 2026-11-24)
   // after the list is drawn: ③ the secret ones hidden (⑧ the theme: taken out, 2026-11-26; ④ its size and ⑨ the check:
   // taken out, 2026-12-01)
   const td13RenderBase = renderTodos;
@@ -54517,10 +54484,14 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
       return tile("h5links", null, null, null, el("div", { class: "h5-edit" },
         el("ul", { class: "h3-rows h5-rows" }, l.map((x) => el("li", {}, el("span", { class: "h3-k" }, x.name), el("span", { class: "h3-s" }, x.url.replace(/^https?:\/\//, "")),
           el("button", { type: "button", class: "wx-del h5-del", "aria-label": `「${x.name}」を消す`, onclick: () => { h5LinksPut(l.filter((y) => y.id !== x.id)); flash(`「${x.name}」を消しました`, () => h5LinksPut(l)); } }, icon("close", 16))))),
-        el("form", { class: "h5-add", autocomplete: "off", novalidate: true, onsubmit: (ev) => { ev.preventDefault(); add(); } }, name, url, el("button", { type: "submit", class: "chip-btn h5-add-go" }, "足す")),
+        el("form", { class: "h5-add", autocomplete: "off", novalidate: true, onsubmit: (ev) => { ev.preventDefault(); add(); } }, name, url, el("button", { type: "submit", class: "chip-btn h5-add-go h5-plus", "aria-label": "リンクを足す" }, icon("plus", 20))),
         el("div", { class: "h3-btns" }, el("button", { type: "button", class: "chip-btn h5-done", onclick: () => { h5LinkEdit = false; renderHome(); } }, "おわる"))));
     }
-    const edit = el("button", { type: "button", class: "link-btn h5-edit-btn", onclick: () => { h5LinkEdit = true; renderHome(); $("h5LinkName")?.focus(); } }, l.length ? "編集" : "足す");
+    // 足す, with none, a ＋ button as the form's (the user's call, 2026-12-06: 「つみあげるページのリンクタイルの「足す」を「＋」
+    // ボタンに変更して」, asked twice; 「足す」 till then); 編集 as before
+    const open = () => { h5LinkEdit = true; renderHome(); $("h5LinkName")?.focus(); };
+    const edit = l.length ? el("button", { type: "button", class: "link-btn h5-edit-btn", onclick: open }, "編集")
+      : el("button", { type: "button", class: "chip-btn h5-edit-btn h5-plus", "aria-label": "リンクを足す", onclick: open }, icon("plus", 20));
     // (its words a list's, not ボタン, since the links went a line each: the user's call, 2026-12-03)
     if (!l.length) return tile("h5links", null, null, "大学のページや時刻表など、よく開くサイトを並べておけます", el("div", { class: "h3-btns" }, edit));
     // the links a 箇条書き, a link a line, never side by side (the user's call, 2026-12-03; chips side by side till then)
