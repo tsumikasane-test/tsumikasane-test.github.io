@@ -7637,8 +7637,10 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
         </div>
         <!-- no records at all (a new phone, or all of them gone): the way back from a file written out before -->
         <div class="card backup-nudge" id="emptyHint" hidden>
-          <strong>記録を戻すには</strong>
-          <span class="nudge-text"><span id="emptySyncText" hidden>同期を使っていたなら、ログインすると記録がそろいます。</span>前に「記録を書き出す」で作ったファイルがあれば、読み込んで記録を戻せます。はじめて使うなら、このまま下から記録していけば大丈夫です。</span>
+          <!-- (its name 同期する・読み込む: the user's call, 2026-12-07, 記録を戻すには till then; the words under it, 「同期を使って
+               いたなら、ログインすると記録がそろいます。前に「記録を書き出す」で作ったファイルがあれば、…このまま下から記録して
+               いけば大丈夫です。」, taken out at the user's call, 2026-12-07, tools/REMOVED.md: its name and the buttons alone) -->
+          <strong>同期する・読み込む</strong>
           <div class="notice-actions">
             <!-- (the user's call: a new phone, or Safari's records gone, came back by signing in, which it didn't say) -->
             <button type="button" class="btn sm" id="emptySync" hidden>同期でログインする</button>
@@ -7975,7 +7977,9 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
         <!-- 記録 その6 ⑨ the records waiting to go up (the user's call, 2026-11-15) -->
         <h3 class="group-head" id="rec6PendHead" hidden>送るのを待っている記録</h3>
         <ul class="list card" id="rec6Pend" hidden></ul>
-        <p class="group-foot">記録は Firebase（Google のクラウド）にも保存され、ログインした本人しか読めません。パスワードはこのアプリには残りません。「ログアウト」では、この端末の記録は消えません。端末をほかの人にわたすときは「ログアウトして、この端末の記録を消す」を押してください。別のアカウントでログインしたときは、この端末の記録をどうするか聞きます。同じ記録を 2 か所でほぼ同時に直したときは、あとから直したほうが残り、もう片方は「最近削除した項目」に入ります。記録の扱いは<a href="./privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に書いてあります。</p>
+        <!-- (the words under it, 「記録は Firebase（Google のクラウド）にも保存され、ログインした本人しか読めません。…記録の扱いは
+             プライバシーポリシーに書いてあります。」, taken out at the user's call, 2026-12-07, tools/REMOVED.md: the policy is still
+             reached from 「新しく登録する」's line above and from 記録's settings) -->
       </section>
 
       <!-- 記録 › 端末の中のコピー: the copies made each day, newest first; one picked shows what it would bring back first -->
@@ -24924,7 +24928,7 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
   function renderEmptyHint() {
     const none = canStoreLocal && ALL_STORES.every((st) => !remembers(st) || !st.items.length);
     $("emptyHint").hidden = !(none && $("restoreNote").hidden);
-    $("emptySync").hidden = $("emptySyncText").hidden = !(syncReady() && !(syncUser && syncState.uid));
+    $("emptySync").hidden = !(syncReady() && !(syncUser && syncState.uid));
   }
   $("emptyImport").addEventListener("click", () => { showTab("tsumi"); openSettings(false, "records"); $("importFile").click(); });
   $("fullExport").addEventListener("click", () => exportRecords());
@@ -25003,7 +25007,7 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
   // ---------- この画面の版 ----------
   // when the app's content last changed, so 本番 and テスト版 say the same of the same app (the user's call: each said the
   // time it was put out); tools/make-test.py sets it, and the content it was set for, whenever the content changes
-  const APP_VERSION = "2026年12月7日 23:47"; // 9ef125ab (tools/make-test.py: the content it was set for)
+  const APP_VERSION = "2026年12月8日 0:20"; // e0ebb592 (tools/make-test.py: the content it was set for)
   // (with none, when the page was put out; without the header, lastModified is the moment the page loaded)
   (() => {
     if (APP_VERSION) { $("appVersion").textContent = `アプリの版：${APP_VERSION}`; $("appVersion").hidden = false; return; }
@@ -54047,7 +54051,8 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
   // ⑧ 次にすること was taken out at the user's call (2026-11-27, tools/REMOVED.md): its key left in the saved order is passed over
   const H3_TILES = [
     { key: "h3line", label: "きょうのタイムライン", color: "var(--c-cal)", icon: "list", open: "calendar", wide: true },
-    { key: "h3spend", label: "使えるお金", color: "var(--c-money)", icon: "money", open: "money" }, // (その4: a name that fits half a row)
+    // (its name 今月の予算: the user's call, 2026-12-07, 使えるお金 till then)
+    { key: "h3spend", label: "今月の予算", color: "var(--c-money)", icon: "money", open: "money" }, // (その4: a name that fits half a row)
     // (① its name the year it is, 「2026年」: the user's call, 2026-12-07, 時間の進み till then; read each time it shows, so
     // in the gear's list, its menu and このタイルについて too)
     { key: "h3time", get label() { return `${new Date().getFullYear()}年`; }, color: "var(--muted)", icon: "timer", open: false },
@@ -54181,8 +54186,9 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
     // (with no budget, まだ alone: 「家計簿で毎月の予算を決めると、今月あといくら使えるかが出ます」 under it taken out at the
     // user's call, 2026-12-07, tools/REMOVED.md)
     if (!s) return tile("h3spend", "まだ", null, null);
-    const when = s.next ? `給料日（${fmtMD(s.next)}）まで` : "今月";
-    return tile("h3spend", s.left < 0 ? "−" + fmtN(-s.left) : fmtN(s.left), "円", s.left < 0 ? `${s.next ? "給料日までの" : "今月の"}予算をこえています` : `${when}あと使える`);
+    // (the number alone with a month's budget: 「今月あと使える」 under it taken out at the user's call, 2026-12-07,
+    // tools/REMOVED.md; 「給料日（○/○）まであと使える」 from a payday's budget, and over it 「…予算をこえています」, kept)
+    return tile("h3spend", s.left < 0 ? "−" + fmtN(-s.left) : fmtN(s.left), "円", s.left < 0 ? `${s.next ? "給料日までの" : "今月の"}予算をこえています` : s.next ? `給料日（${fmtMD(s.next)}）まであと使える` : null);
   }
 
   // ⑧ 次にすること (the one thing to do now: a plan going on or within the hour, else a ToDo late or due today, else what
@@ -54907,7 +54913,8 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
     const add = el("input", { type: "text", class: "td-pick-in", id: "tpAdd", value: f0 ? f0.value : "", maxlength: 500, enterkeyhint: "done", placeholder: "あしたやること", "aria-label": "あしたやるToDoを追加",
       onkeydown: (ev) => { if (ev.key === "Enter" && !ev.isComposing && ev.keyCode !== 229) { ev.preventDefault(); td10TmrAdd(ev.target); } } });
     setChildren(body,
-      el("p", { class: "group-foot td-panel-lead" }, `${fmtDayLong(d)}の準備です。`),
+      // (「○月○日（○）の準備です。」 over it taken out at the user's call, 2026-12-07, tools/REMOVED.md: the sheet's name, あしたの
+      // 準備, and the day's parts alone)
       about.length ? [el("h3", { class: "group-head" }, "あしたのようす"), el("div", { class: "card tp-about" }, h2Rows(about))] : null,
       el("h3", { class: "group-head" }, turns.length ? `あしたの予定（${turns.length}件）` : "あしたの予定"),
       turns.length ? el("ul", { class: "list card tp-plans", id: "tpPlans" }, turns.map((t) => el("li", {},
