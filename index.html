@@ -1927,8 +1927,9 @@ ul.wx-days > li { padding: 0; }
 .h3-rows .h3-v { font-weight: 600; }
 .h3-rows .h3-s { overflow: hidden; text-overflow: ellipsis; font-size: var(--t-sub); color: var(--muted); }
 .h3-rows .h3-s.good { color: var(--accent); }
-/* ① 時間の進み: the year as a ring, how much of it is gone in the middle (きょう・今週・今月's bars were taken out: the
-   user's call, 2026-11-23; the year under the per cent and the days left under the ring: the user's call, 2026-12-03) */
+/* ① 時間の進み (named by the year now, 「2026年」: 2026-12-07): the year as a ring, how much of it is gone in the middle
+   (きょう・今週・今月's bars were taken out: the user's call, 2026-11-23; the year under the per cent and the days left
+   under the ring: the user's call, 2026-12-03) */
 .h3-ring { position: relative; flex: none; width: 104px; aspect-ratio: 1; margin: 0 auto; }
 .h3-ring svg { display: block; width: 100%; height: 100%; }
 .h3-ring .trk { fill: none; stroke: var(--fill); }
@@ -21686,9 +21687,10 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
     ? sub.split("・").map((s, i, all) => el("span", { class: "part" }, keepUnits(s) + (i < all.length - 1 ? "・" : ""))) : keepUnits(sub));
   // a Health-style summary card: the coloured head with its chevron opens the page, and its hit area covers the card.
   // A word in the big place (まだ, 未記録) is a step smaller than a number. A tile without a big one (日記) has none
-  // (a tile of きょう's, one on つみかさね's page: tsTile, or 勉強's page's 置き時計: stTile)
-  function tile(key, big, unit, sub, extra) {
-    const { label, color, open } = homeTile(key) || tsTile(key) || stTile(key), parts = subParts(sub), to = [].concat(open || key);
+  // (a tile of きょう's, one on つみかさね's page: tsTile, or 勉強's page's 置き時計: stTile). name, its name for the moment
+  // (時間の進み's, the year of what it shows)
+  function tile(key, big, unit, sub, extra, name) {
+    const t = homeTile(key) || tsTile(key) || stTile(key), { color, open } = t, label = name || t.label, parts = subParts(sub), to = [].concat(open || key);
     const go = typeof open === "function" ? open : () => openFromHome(to[0], to[1] || null);
     return el("div", { class: "card tile", "data-tile": key, style: `--tile-c:${color}` },
       open === false ? el("div", { class: "tile-head plain" }, icon(tileIcon(key), 18), el("span", { class: "lbl" }, label))
@@ -25001,7 +25003,7 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
   // ---------- この画面の版 ----------
   // when the app's content last changed, so 本番 and テスト版 say the same of the same app (the user's call: each said the
   // time it was put out); tools/make-test.py sets it, and the content it was set for, whenever the content changes
-  const APP_VERSION = "2026年12月7日 23:26"; // fdc3ea19 (tools/make-test.py: the content it was set for)
+  const APP_VERSION = "2026年12月7日 23:36"; // fc229212 (tools/make-test.py: the content it was set for)
   // (with none, when the page was put out; without the header, lastModified is the moment the page loaded)
   (() => {
     if (APP_VERSION) { $("appVersion").textContent = `アプリの版：${APP_VERSION}`; $("appVersion").hidden = false; return; }
@@ -54046,7 +54048,9 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
   const H3_TILES = [
     { key: "h3line", label: "きょうのタイムライン", color: "var(--c-cal)", icon: "list", open: "calendar", wide: true },
     { key: "h3spend", label: "使えるお金", color: "var(--c-money)", icon: "money", open: "money" }, // (その4: a name that fits half a row)
-    { key: "h3time", label: "時間の進み", color: "var(--muted)", icon: "timer", open: false },
+    // (① its name the year it is, 「2026年」: the user's call, 2026-12-07, 時間の進み till then; read each time it shows, so
+    // in the gear's list, its menu and このタイルについて too)
+    { key: "h3time", get label() { return `${new Date().getFullYear()}年`; }, color: "var(--muted)", icon: "timer", open: false },
   ];
   // (in the settings' list the tiles made with a list keep a whole row, as ふりかえり's do)
   const H3_FIXED = ["h3line"];
@@ -54076,7 +54080,7 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
       // (the year under the per cent, 「2026年」, and the days left under the ring, 「あと 28 日」: taken out at the user's
       // call, 2026-12-03, tools/REMOVED.md; the ring still read out by its year. Under the ring on the year's last day,
       // 「きょうが最後の日」: taken out at the user's call too, 2026-12-03, tools/REMOVED.md)
-    ]);
+    ], `${p.y}年`); // (its name the ring's year: the year it is, 2026-12-07)
   }
 
   // ② 水分 (からだ's water, a cup at a press): taken out at the user's call (2026-11-20, tools/REMOVED.md)
@@ -54288,7 +54292,9 @@ body::after { content: "テスト版"; position: fixed; z-index: 2147483647; top
         el("div", { class: "h3-btns" }, el("button", { type: "submit", class: "chip-btn h4-memo-save" }, "保存"), el("button", { type: "button", class: "link-btn", onclick: () => { h4MemoEdit = false; renderHome(); } }, "やめる"))));
     }
     const edit = () => { h4MemoEdit = true; h4MemoDraft = h4MemoText(); h4Refocus = { id: "h4MemoIn", s: h4MemoDraft.length, e: h4MemoDraft.length }; renderHome(); };
-    if (!text) return tile("h4memo", null, null, "買うものや、わすれないことを書いておけます", el("div", { class: "h3-btns" }, el("button", { type: "button", class: "chip-btn h4-memo-write", onclick: edit }, "書く")));
+    // (with nothing written, 書く alone: 「買うものや、わすれないことを書いておけます」 over it taken out at the user's call,
+    // 2026-12-07, tools/REMOVED.md)
+    if (!text) return tile("h4memo", null, null, null, el("div", { class: "h3-btns" }, el("button", { type: "button", class: "chip-btn h4-memo-write", onclick: edit }, "書く")));
     return tile("h4memo", null, null, null, [el("p", { class: "h4-memo-text" }, text), el("div", { class: "h3-btns" },
       el("button", { type: "button", class: "chip-btn h4-memo-write", onclick: edit }, "なおす"),
       el("button", { type: "button", class: "link-btn h4-memo-clear", onclick: () => { h4MemoPut(""); flash("メモを消しました", () => h4MemoPut(text)); } }, "消す"))]);
