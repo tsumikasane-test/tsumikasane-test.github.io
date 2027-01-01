@@ -19326,8 +19326,8 @@ dialog.ob-tour::backdrop { background: transparent; }
     const k = b.dataset.skip, d = recSkipDay(k);
     wtState.textContent = wtKcalState.textContent = "";
     recSkipPut(k, d, true, recSkipOf(k, d)?.why || "");
-    const box = $("recSkip_" + k), q = box?.getBoundingClientRect();
-    if (q?.height && (q.top < 110 || q.bottom > innerHeight - 150)) box.scrollIntoView({ block: "center" });
+    const q = $("recSkip_" + k)?.getBoundingClientRect(), foot = innerHeight - (k === "todo" ? 224 : 150);
+    if (q?.height && (q.top < 110 || q.bottom > foot)) window.scrollBy(0, Math.round(Math.min(q.top - 110, q.bottom - foot)));
     if (ev.detail === 0) $("recSkipWhy_" + k)?.focus();
   });
   function recAllWait() { const l = recRemind().kinds; return l.length > 0 && l.every((k) => recWaits(k, todayKey)); }
@@ -20471,7 +20471,7 @@ dialog.ob-tour::backdrop { background: transparent; }
   $("copyCancel").addEventListener("click", () => { copyPending = null; $("copyAsk").hidden = true; rec6CopyClose(); });
   $("copiesBtn").addEventListener("click", async () => { if (sheetEl.open) closeSheet(true); copyPending = null; $("copyAsk").hidden = true; rec6CopyClose(); await renderCopies(); showTab("copies"); });
 
-  const APP_VERSION = "2027年1月1日 12:34";
+  const APP_VERSION = "2027年1月1日 12:44";
 
   const STORAGE_LIMIT = 5 * 1024 * 1024;
   function storageUsed() {

@@ -24645,8 +24645,8 @@ dialog.ob-tour::backdrop { background: transparent; }
     const k = b.dataset.skip, d = recSkipDay(k);
     wtState.textContent = wtKcalState.textContent = "";
     recSkipPut(k, d, true, recSkipOf(k, d)?.why || "");
-    const box = $("recSkip_" + k), q = box?.getBoundingClientRect();
-    if (q?.height && (q.top < 110 || q.bottom > innerHeight - 150)) box.scrollIntoView({ block: "center" }); // (a tall tile gone: its head was past the top)
+    const q = $("recSkip_" + k)?.getBoundingClientRect(), foot = innerHeight - (k === "todo" ? 224 : 150); // (ToDo's ＋ over the page's foot: 保存する clear of it)
+    if (q?.height && (q.top < 110 || q.bottom > foot)) window.scrollBy(0, Math.round(Math.min(q.top - 110, q.bottom - foot))); // (a tall tile gone: its head was past the top)
     if (ev.detail === 0) $("recSkipWhy_" + k)?.focus(); // (by keys: on to the field; by touch no keyboard till it is asked for)
   });
   function recAllWait() { const l = recRemind().kinds; return l.length > 0 && l.every((k) => recWaits(k, todayKey)); }
@@ -26054,7 +26054,7 @@ dialog.ob-tour::backdrop { background: transparent; }
   // when the app's content last changed, so 本番 and テスト版 carry the same mark for the same app; tools/make-test.py sets
   // it, and the content it was set for, whenever the content changes. Not shown any more: its line at the foot of 記録's
   // 設定, 「アプリの版：…」, taken out at the user's call, 2026-12-09 (tools/REMOVED.md); the mark kept for tools/make-test.py
-  const APP_VERSION = "2027年1月1日 12:34"; // da8b40b9 (tools/make-test.py: the content it was set for)
+  const APP_VERSION = "2027年1月1日 12:44"; // 8d5b3085 (tools/make-test.py: the content it was set for)
 
   // ---------- 保存できる量 ----------
   // how much the records take in the browser's storage, against the most a site may keep there (about 5 MB on an iPhone;
